@@ -1,0 +1,39 @@
+/* The reply workspace keeps long inquiries and editable drafts readable. */
+[hidden]{display:none!important}
+.hero,.hero-copy{min-height:490px}
+.hero-copy h1{font-size:clamp(48px,6.5vw,88px);line-height:1.05;max-width:850px}
+#bulldog-dialog{inset:24px;margin:auto;width:min(940px,calc(100vw - 48px));max-width:none;height:calc(100dvh - 48px);max-height:1000px;border:1px solid #d9cbd0;border-radius:16px;overflow:hidden}
+.chat-page{height:100%;min-height:0}
+.chat-page-header{flex-shrink:0;padding:16px 24px;gap:14px}
+.chat-page-header h2{font-size:20px}.chat-page-header p{font-size:14px}.chat-office{font-size:12px}
+#reset-chat{font-size:14px;width:auto;white-space:nowrap;padding:8px 12px;border:1px solid #ffffff70;border-radius:6px}
+#close-chat{width:36px;height:36px}
+.ai-status{flex-shrink:0;padding:10px 24px;background:#f3f5f4;border-bottom:1px solid #e1e5e2;font-size:13px;line-height:1.5;color:#365545}
+.ai-status[data-state=unavailable]{color:#714c17;background:#fff7e7}
+.ai-status button{margin-left:12px;border:0;background:transparent;text-decoration:underline;font:inherit;cursor:pointer;color:inherit}
+#chat-scroll{min-height:0;flex:1;overflow:auto;padding:24px 32px}
+#chat-intro h3{font-size:32px}#chat-intro>p{font-size:16px;max-width:650px}
+.chat-suggestions{display:block}.chat-suggestions button{font-size:14px;padding:12px 16px}
+.chat-topic-tools{display:none}
+#chat-intro .privacy-note{font-size:13px;color:#666;max-width:600px}
+#chat-composer-slot{padding:8px 24px 16px;display:flex;flex-direction:column}
+#chat-composer-slot .composer-area{padding:0;order:0}
+#chat-composer-slot .save-consent{order:1;font-size:12px;line-height:1.5;padding-top:8px}
+#chat-composer-slot .composer{padding:12px;border-radius:10px}
+.reply-mode{padding:0;font-size:14px;color:#452936}
+.reply-mode-hint{margin:7px 0 12px!important;font-size:13px!important}
+#chat-form{display:flex;align-items:flex-end;flex-wrap:wrap}
+#chat-composer-slot textarea#question{font-size:16px;line-height:1.5;min-height:96px;max-height:220px;resize:vertical;flex:1 0 100%;width:100%;padding:8px;background:#fafafa;border-radius:5px}
+#send{width:auto;min-width:110px;height:40px;font-size:14px;padding:8px 16px;border-radius:6px;margin-left:auto;background:#861f3f}
+button:disabled{opacity:.55;cursor:wait}
+.input-meta{display:flex;justify-content:space-between;gap:12px;margin-top:8px;font-size:12px;color:#63656a}
+#bulldog-dialog .bubble{font-size:16px;line-height:1.65;max-width:calc(100% - 44px)}
+#bulldog-dialog .email-draft .bubble{width:100%;background:#fff;padding:20px}
+#bulldog-dialog .bubble h3{font-family:inherit;font-size:16px;text-transform:none;margin:0 0 12px}
+.draft-editor{display:block;box-sizing:border-box;width:100%;min-height:280px;max-height:650px;resize:vertical;border:1px solid #ded8da;border-radius:6px;background:#fff;padding:14px;font:inherit;color:#24272b;line-height:1.65}
+.draft-sources{font-size:13px;margin-top:14px}.draft-sources summary{cursor:pointer;color:#65364a}.draft-sources a{display:block;width:fit-content;font-size:13px;margin-top:8px}
+.message-actions button,.followups button{font-size:14px;padding:8px 12px;min-height:36px;border-radius:6px}
+.message-actions button{color:#761b38;background:#f8edf1}.answer-provenance{font-size:12px;line-height:1.5}
+.followups{display:flex;flex-wrap:wrap;gap:7px}.message-actions{margin-top:14px}
+.user .bubble{max-height:260px;overflow:auto;white-space:pre-wrap}
+@media(max-width:650px){#bulldog-dialog{inset:0;width:100vw;height:100dvh;max-height:none;border:0;border-radius:0}.chat-page-header{padding:12px;gap:8px}.chat-page-header h2{font-size:16px}.chat-page-header p{font-size:12px}.chat-office{font-size:10px}.chat-avatar{display:none}#reset-chat{font-size:12px;padding:7px}#chat-scroll{padding:16px 12px}#chat-composer-slot{padding:8px 12px 12px}.ai-status{padding:8px 12px;font-size:12px}#chat-composer-slot textarea#question{min-height:72px;max-height:150px}.reply-mode-hint{display:none}.reply-mode{margin-bottom:10px}.input-meta{font-size:11px}#bulldog-dialog .assistant-icon{display:none}#bulldog-dialog .bubble{max-width:100%;font-size:16px}#bulldog-dialog .email-draft .bubble{padding:12px}.draft-editor{padding:10px}.hero,.hero-copy{min-height:480px}}

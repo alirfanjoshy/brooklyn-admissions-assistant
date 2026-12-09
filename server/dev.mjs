@@ -28,7 +28,7 @@ const server=http.createServer(async(req,res)=>{
   if(active>=4){res.writeHead(429,{'Content-Type':'application/json'});res.end(JSON.stringify({error:'Too many requests. Please try again shortly.'}));return;}
   const host=req.headers.host||`localhost:${port}`;
   const scheme=(req.headers['x-forwarded-proto']||'http').split(',')[0].trim();
-  let raw='';for await(const chunk of req){raw+=chunk.toString();if(Buffer.byteLength(raw)>24000){res.writeHead(413);res.end();return;}}
+  let raw='';for await(const chunk of req){raw+=chunk.toString();if(Buffer.byteLength(raw)>256000){res.writeHead(413);res.end();return;}}
   active++;try{
    let response;
    if(url.pathname==='/api/record'&&req.method==='POST'){
@@ -48,4 +48,4 @@ const server=http.createServer(async(req,res)=>{
  const body=await readFile(file);res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(req.method==='HEAD'?undefined:body);
  }catch{res.writeHead(404);res.end('Not found');}
 });
-server.listen(port,hostAddress,()=>console.log(`Admissions assistant listening on ${hostAddress}:${port}\nAI: ${process.env.OPENAI_API_KEY?'configured':'not connected — FAQ mode'}\nDatabase: ${pool?'configured':'not configured'}`));
+server.listen(port,hostAddress,()=>console.log(`Admissions assistant listening on ${hostAddress}:${port}\nAI: ${(process.env.GROQ_API_KEY||process.env.OPENAI_API_KEY)?'configured':'not connected — FAQ mode'}\nDatabase: ${pool?'configured':'not configured'}`));

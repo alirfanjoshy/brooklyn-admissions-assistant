@@ -18,8 +18,8 @@ async function record(request,env){
   if(!allowRequest(request,'record'))return json({error:'Too many saved turns. Please wait a minute and try again.'},429);
   if(!request.headers.get('content-type')?.startsWith('application/json'))return json({error:'Expected JSON'},415);
   if(!env.DB)return json({error:'Conversation storage is unavailable.'},503);
-  let data;try{const raw=await request.text();if(raw.length>12000)return json({error:'Conversation record too large.'},413);data=JSON.parse(raw);}catch{return json({error:'Invalid request.'},400);}
-  if(data?.consent!==true||typeof data.conversationId!=='string'||!/^[0-9a-f-]{36}$/i.test(data.conversationId)||typeof data.question!=='string'||!data.question.trim()||data.question.length>1500||typeof data.answer!=='string'||!data.answer.trim()||data.answer.length>4000)return json({error:'A valid consented chat turn is required.'},400);
+  let data;try{const raw=await request.text();if(raw.length>64000)return json({error:'Conversation record too large.'},413);data=JSON.parse(raw);}catch{return json({error:'Invalid request.'},400);}
+  if(data?.consent!==true||typeof data.conversationId!=='string'||!/^[0-9a-f-]{36}$/i.test(data.conversationId)||typeof data.question!=='string'||!data.question.trim()||data.question.length>12000||typeof data.answer!=='string'||!data.answer.trim()||data.answer.length>12000)return json({error:'A valid consented chat turn is required.'},400);
   const conversationId=data.conversationId;const now=new Date().toISOString();
   const knownIds=new Set(knowledge.map(item=>item.id));
   const sourceId=typeof data.sourceId==='string'&&knownIds.has(data.sourceId)?data.sourceId:(Array.isArray(data.sourceUrls)?knowledge.find(item=>data.sourceUrls.slice(0,4).includes(item.url))?.id:null)||null;
@@ -43,10 +43,10 @@ function assetResponse(request,path){
 
 export default {async fetch(request,env){
   const url=new URL(request.url);
-  if(url.pathname==='/api/chat/status'&&request.method==='GET')return json({available:!!env.OPENAI_API_KEY,mode:env.OPENAI_API_KEY?'ai':'faq',storage:'opt-in'});
+  if(url.pathname==='/api/chat/status'&&request.method==='GET')return json({available:!!(env.GROQ_API_KEY||env.OPENAI_API_KEY),mode:(env.GROQ_API_KEY||env.OPENAI_API_KEY)?'ai':'faq',storage:'opt-in'});
   if(url.pathname==='/api/record')return record(request,env);
   if(url.pathname==='/api/chat'&&!allowRequest(request,'chat',20))return json({error:'Too many questions. Please wait a minute and try again.'},429);
-  if(url.pathname==='/api/chat')return makeChatHandler(knowledge,{env:{OPENAI_API_KEY:env.OPENAI_API_KEY,OPENAI_MODEL:env.OPENAI_MODEL}})(request);
+  if(url.pathname==='/api/chat')return makeChatHandler(knowledge,{env:{OPENAI_API_KEY:env.OPENAI_API_KEY,OPENAI_MODEL:env.OPENAI_MODEL,GROQ_API_KEY:env.GROQ_API_KEY,GROQ_MODEL:env.GROQ_MODEL}})(request);
   if(!['GET','HEAD'].includes(request.method))return new Response('Method not allowed',{status:405});
   const path=url.pathname==='/'?'/index.html':decodeURIComponent(url.pathname);
   return assetResponse(request,path)||new Response('Not found',{status:404});

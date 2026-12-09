@@ -12,7 +12,7 @@ async function resolvePool(value){return value&&typeof value.then==='function'?a
 
 export async function recordTurn(poolValue,data,knowledge){
  if(data?.consent!==true)throw Object.assign(new Error('Explicit consent is required.'),{status:400});
- if(typeof data.conversationId!=='string'||!/^[0-9a-f-]{36}$/i.test(data.conversationId)||typeof data.question!=='string'||!data.question.trim()||data.question.length>1500||typeof data.answer!=='string'||!data.answer.trim()||data.answer.length>4000)throw Object.assign(new Error('A valid consented chat turn is required.'),{status:400});
+ if(typeof data.conversationId!=='string'||!/^[0-9a-f-]{36}$/i.test(data.conversationId)||typeof data.question!=='string'||!data.question.trim()||data.question.length>12000||typeof data.answer!=='string'||!data.answer.trim()||data.answer.length>12000)throw Object.assign(new Error('A valid consented chat turn is required.'),{status:400});
  const pool=await resolvePool(poolValue);
  if(!pool)throw Object.assign(new Error('Conversation storage is not configured.'),{status:503});
  const id=data.conversationId, now=new Date();

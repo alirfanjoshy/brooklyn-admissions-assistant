@@ -22,3 +22,7 @@ assert.equal(calls.length,4);assert.match(calls[0].sql,/last_activity_at < datet
 const missingDb=await worker.fetch(new Request('https://assistant.test/api/record',{method:'POST',headers:{Origin:'https://assistant.test','Content-Type':'application/json'},body:JSON.stringify(payload)}),{});
 assert.equal(missingDb.status,503);
 console.log('Worker route checks passed: assets, status, opt-in persistence, origin validation, and expiry cleanup.');
+
+const longPayload={...payload,question:'Q'.repeat(12000),answer:'A'.repeat(12000)};
+const longSaved=await worker.fetch(new Request('https://assistant.test/api/record',{method:'POST',headers:{Origin:'https://assistant.test','Content-Type':'application/json'},body:JSON.stringify(longPayload)}),env);
+assert.equal(longSaved.status,200);assert.equal(calls.at(-2).values[2].length,12000);assert.equal(calls.at(-1).values[2].length,12000);
