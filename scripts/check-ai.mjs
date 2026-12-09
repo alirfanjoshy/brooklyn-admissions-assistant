@@ -67,3 +67,29 @@ for(const [status,expected] of [[429,429],[401,502],[503,502]]){
 const partial=makeChatHandler(kb,{env:{GROQ_API_KEY:'test'},fetchImpl:async()=>Response.json({choices:[{finish_reason:'length',message:{content:'{}'}}]})});
 assert.equal((await partial(request({messages}))).status,502);
 console.log('PASS: Groq configuration, thread forwarding, email responses, citation filtering, incomplete output, and no paid fallback.');
+
+// Check free-tier request size using the real knowledge library, not the tiny fixture.
+const {readFile}=await import('node:fs/promises');
+const vm=await import('node:vm');
+const actualKnowledge=vm.runInNewContext((await readFile('public/template-knowledge.js','utf8'))+'\n'+(await readFile('public/app.js','utf8')).split('const $=')[0]+'\nknowledge');
+let compactPayload;
+const compactHandler=makeChatHandler(actualKnowledge,{env:{GROQ_API_KEY:'test'},fetchImpl:async(url,options)=>{
+ compactPayload=JSON.parse(options.body);
+ return Response.json({choices:[{finish_reason:'stop',message:{content:JSON.stringify({kind:'answer',answer:'Hello',source_ids:[],followups:[]})}}]});
+}});
+await compactHandler(request({messages:[{role:'user',content:'Hi'}]}));
+assert.ok(compactPayload.messages[0].content.length<5000);
+await compactHandler(request({messages:[{role:'user',content:'What are the transfer GPA requirements and deadlines?'}]}));
+assert.ok(compactPayload.messages[0].content.includes('2.30'));
+assert.ok(compactPayload.messages[0].content.includes('February 1'));
+assert.ok(compactPayload.messages[0].content.length<8000);
+const longThread=Array.from({length:7},(_,i)=>({role:i%2?'assistant':'user',content:'transfer '+String(i)+'x'.repeat(5000)}));
+await compactHandler(request({messages:longThread}));
+assert.deepEqual(compactPayload.messages.at(-1),longThread.at(-1));
+assert.ok(compactPayload.messages.slice(1).reduce((n,m)=>n+m.content.length,0)<=12000);
+assert.equal(compactPayload.max_completion_tokens,1600);
+const limited=makeChatHandler(kb,{env:{GROQ_API_KEY:'test'},fetchImpl:async()=>new Response('{}',{status:429,headers:{'retry-after':'23'}})});
+const limitBody=await (await limited(request({messages}))).json();assert.equal(limitBody.retryAfter,23);assert.match(limitBody.error,/23 seconds/);
+const oversized=makeChatHandler(kb,{env:{GROQ_API_KEY:'test'},fetchImpl:async()=>Response.json({error:{message:'Request too large for model'}},{status:429})});
+assert.equal((await (await oversized(request({messages}))).json()).code,'request_too_large');
+console.log('PASS: bounded Groq grounding/context, relevant transfer facts, retry timing, and oversized-request explanation.');
