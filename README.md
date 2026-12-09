@@ -59,3 +59,5 @@ Admissions content is adapted from the supplied 2020 ADMISSIONS INQUIRY TEMPLATE
 ## Groq setup
 
 Create a key in Groq Console, then add `GROQ_API_KEY` to the Render service’s Environment settings. The default `GROQ_MODEL` is `openai/gpt-oss-20b`. Save and deploy after pushing the updated code. Stay on the Groq free plan for free-tier usage; request and token limits apply. `OPENAI_API_KEY` is not needed for Groq. A configured status is not a live credential test: verify a real answer, a follow-up, and an email draft after deployment.
+
+Groq requests select up to five relevant knowledge entries and retain recent conversation within a 12,000-character budget. Very long threads may omit older turns; restate details if needed. Rate-limit errors display the provider’s retry interval when available. Free-tier usage limits still apply.
