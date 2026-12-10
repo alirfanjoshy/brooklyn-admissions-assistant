@@ -91,3 +91,12 @@ button:disabled{opacity:.55;cursor:wait}
 #library a,#saved a,.resource a,.saved-entry a{background-image:none!important}
 #library .resource-source,#saved .saved-entry>a{display:inline-flex;padding:8px 0;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:650px){#bulldog-dialog{inset:0;width:100vw;height:100dvh;max-height:none;border-radius:0}.chat-page{border-radius:0}#chat-scroll{padding:14px}#chat-intro{padding:18px}.draft-editor{min-height:230px}#bulldog-dialog .assistant-icon{display:flex}}
+
+.quick-question-heading{margin:17px 0 8px;color:#4b4346;font-size:12px;font-weight:700;letter-spacing:.02em}
+.quick-question-list{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.quick-question-list button{min-height:38px;padding:8px 12px;border:1px solid #e4dadd;border-radius:999px;background:#fff;color:#61243a;font:600 12px/1.35 'DM Sans',sans-serif;text-align:left;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+.quick-question-list button:hover{border-color:#9d6376;background:#fbf5f6;transform:translateY(-1px)}
+.quick-question-list button:focus-visible{outline:3px solid #d8aa4f;outline-offset:2px}
+.email-example-button{margin:2px 0 12px;padding:7px 0;border:0;background:transparent;color:#76233e;font:600 12px 'DM Sans',sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.email-example-button:hover{color:#4f1429}
+@media(max-width:650px){.quick-question-heading{margin-top:14px}.quick-question-list{gap:7px}.quick-question-list button{font-size:11px;padding:7px 10px;min-height:36px}}
