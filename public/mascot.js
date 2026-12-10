@@ -32,6 +32,7 @@ for(const [prompt,label] of quickAdmissionsQuestions){
 }
 const intro=document.querySelector('#chat-intro');
 const emailSuggestion=intro.querySelector('.chat-suggestions');
+emailSuggestion.querySelector('#load-example')?.classList.add('email-example-button');
 intro.insertBefore(quickQuestionList,emailSuggestion);
 intro.insertBefore(quickQuestionHeading,quickQuestionList);
 const topicSearch=document.querySelector('#chat-topic-search');
