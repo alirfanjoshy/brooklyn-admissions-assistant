@@ -91,3 +91,70 @@ button:disabled{opacity:.55;cursor:wait}
 #library a,#saved a,.resource a,.saved-entry a{background-image:none!important}
 #library .resource-source,#saved .saved-entry>a{display:inline-flex;padding:8px 0;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:650px){#bulldog-dialog{inset:0;width:100vw;height:100dvh;max-height:none;border-radius:0}.chat-page{border-radius:0}#chat-scroll{padding:14px}#chat-intro{padding:18px}.draft-editor{min-height:230px}#bulldog-dialog .assistant-icon{display:flex}}
+
+.quick-question-heading{margin:17px 0 8px;color:#4b4346;font-size:12px;font-weight:700;letter-spacing:.02em}
+.quick-question-list{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.quick-question-list button{min-height:38px;padding:8px 12px;border:1px solid #e4dadd;border-radius:999px;background:#fff;color:#61243a;font:600 12px/1.35 'DM Sans',sans-serif;text-align:left;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+.quick-question-list button:hover{border-color:#9d6376;background:#fbf5f6;transform:translateY(-1px)}
+.quick-question-list button:focus-visible{outline:3px solid #d8aa4f;outline-offset:2px}
+.email-example-button{margin:2px 0 12px;padding:7px 0;border:0;background:transparent;color:#76233e;font:600 12px 'DM Sans',sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.email-example-button:hover{color:#4f1429}
+@media(max-width:650px){.quick-question-heading{margin-top:14px}.quick-question-list{gap:7px}.quick-question-list button{font-size:11px;padding:7px 10px;min-height:36px}}
+
+/* Calm, professional admissions landing page and assistant starter states. */
+:root{--bc-red:#7d203b;--bc-gold:#d7a73d;--bc-ink:#20262c;--bc-muted:#626b73;--bc-line:#e3e5e7;--bc-paper:#f7f7f5}
+.sidebar{height:76px;padding-inline:clamp(22px,5vw,76px);gap:clamp(18px,3vw,42px);box-shadow:0 1px 0 #ffffff12}
+.clock-brand{font-size:22px;letter-spacing:-.2px}
+.clock-brand .cuny-wordmark{font-size:20px}
+.nav-item{font-size:13px}
+.new-chat{border-radius:7px;background:#e9b84e;padding:10px 15px}
+.new-chat:hover,.hero-chat:hover{background:#f0c96f}
+.hero,.hero-copy{min-height:min(590px,calc(100svh - 76px))}
+.hero::after{background:linear-gradient(90deg,#101820db 0%,#101820a8 42%,#10182035 78%,#10182010 100%),linear-gradient(0deg,#10182042,transparent 58%)}
+.campus-illustration img{object-position:72% 30%}
+.hero-copy{padding:62px clamp(28px,7vw,104px) 68px}
+.hero-kicker{font-size:11px;letter-spacing:1.35px}
+.hero-copy h1{max-width:820px;margin:19px 0 16px;font-family:'DM Sans',Arial,sans-serif;font-size:clamp(48px,6.3vw,88px);font-weight:750;line-height:1.02;letter-spacing:-.065em;text-transform:none;text-shadow:0 2px 18px #0004}
+.hero-copy h1 span{color:#f0c15a}
+.hero-copy>p{max-width:510px;font-size:16px;line-height:1.72}
+.hero-chat{border-radius:7px;padding:13px 18px;font-size:14px;font-weight:700}
+.welcome-heading{padding-top:48px}
+.welcome-heading h2{font-family:'DM Sans',Arial,sans-serif;font-size:30px;font-weight:700;letter-spacing:-.04em;text-transform:none}
+.welcome-heading p{font-size:14px}
+.cards{gap:16px}
+.topic-card{min-height:144px;padding:23px 22px;border:1px solid #e1e3e5;border-top:3px solid #8b2542;border-radius:11px;box-shadow:0 3px 12px #17202a0a;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.topic-card:hover{transform:translateY(-2px);border-color:#c8a1ac;background:#fff;box-shadow:0 9px 24px #17202a12}
+.topic-card:focus-visible{outline:3px solid #d7a73d;outline-offset:3px}
+.topic-card h3{margin:0 0 8px;font-family:'DM Sans',Arial,sans-serif;font-size:16px;font-weight:700;letter-spacing:-.02em;text-transform:none;color:#262b30}
+.topic-card p{font-size:13px;line-height:1.65;color:#646c72}
+.card-arrow{display:none!important}
+.popular{max-width:1280px;margin:28px auto 0;padding:25px clamp(26px,6vw,90px) 32px;background:transparent}
+.popular>span{color:#565f66;font-family:'DM Sans',Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.popular button{padding:9px 12px;border:1px solid #dfe2e5;border-radius:999px;background:#fff;color:#434a50;font-size:12px}
+.popular button:hover{border-color:#9d6376;background:#fbf6f7;color:#62243b}
+.composer-area{padding:36px clamp(26px,7vw,108px);background:#f0efed;color:#222930}
+.composer-area h2{font-family:'DM Sans',Arial,sans-serif;font-size:25px;font-weight:700;letter-spacing:-.035em;text-transform:none}
+.composer-area>p:not(.disclaimer){color:#5f666d;font-size:14px}
+.composer{border:1px solid #dfe1e3;border-radius:12px;box-shadow:0 4px 18px #151b220c}
+.composer:focus-within{border-color:#9f6174;box-shadow:0 0 0 3px #7d203b16}
+#send{border-radius:8px;background:#7d203b}
+.disclaimer{color:#626b73}
+.disclaimer a{color:#69223a}
+.disclaimer>span{color:#71777c}
+.main-footer{border-top:1px solid #e5e6e6}
+#bulldog-dialog{border-color:#e0e2e4;box-shadow:0 24px 80px #11182033}
+.chat-page-header{background:#20262c;border-bottom:3px solid #7d203b}
+#chat-intro{border-color:#e1e3e5;box-shadow:0 3px 14px #11182008}
+#chat-intro h3{font-family:'DM Sans',Arial,sans-serif;font-size:25px;font-weight:700;letter-spacing:-.04em}
+#chat-intro>p{font-size:14px;line-height:1.65}
+.quick-question-heading{margin-top:19px;color:#333a40;font-size:12px}
+.quick-question-list{gap:8px;margin-bottom:14px}
+.quick-question-list button{min-height:36px;padding:8px 12px;border-color:#e0e2e4;border-radius:8px;color:#512236;font-size:12px;font-weight:600}
+.quick-question-list button:hover{transform:none;border-color:#9d6376;background:#fbf6f7}
+.email-example-button{color:#6e263e}
+.resource,.saved-entry{border-radius:10px;border-top-width:2px}
+.resource h3{font-family:'DM Sans',Arial,sans-serif;font-size:16px;font-weight:700;text-transform:none}
+.resource p{font-size:13px;line-height:1.7}
+.resource-source,.source-link,.draft-sources a{color:#61243a;text-underline-offset:3px}
+@media(max-width:900px){.hero,.hero-copy{min-height:min(560px,calc(100svh - 76px))}.hero-copy h1{font-size:clamp(48px,8vw,76px)}}
+@media(max-width:650px){.hero,.hero-copy{min-height:min(630px,calc(100svh - 110px))}.hero-copy{padding:42px 21px 52px}.hero-copy h1{font-size:clamp(46px,12vw,68px)}.welcome-heading{padding-top:34px}.topic-card{min-height:112px;padding:18px;border-radius:9px}.topic-card h3{font-size:15px}.popular{margin-top:20px;padding:22px 20px 26px}.popular>span{font-size:11px}.composer-area{padding:28px 20px}.composer-area h2{font-size:22px}.quick-question-list{gap:7px}.quick-question-list button{min-height:36px}}
