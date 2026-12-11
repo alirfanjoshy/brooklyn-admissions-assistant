@@ -22,14 +22,25 @@
 @media(max-width:900px){.admissions-directory{padding:38px 24px 0}.admissions-workspace{gap:16px}.assistant-entry{padding:24px}.admissions-directory .topic-card{padding-left:62px;padding-right:18px}.admissions-directory .card-icon{left:18px}.admissions-directory .popular>span{width:100%;margin-bottom:5px}.college-footer-grid{gap:24px}.main-footer.college-footer{padding:36px 24px 24px}}
 @media(max-width:650px){.admissions-directory{padding:32px 20px 0}.admissions-directory .welcome-heading h2{font-size:29px;letter-spacing:-1px}.admissions-directory .welcome-heading p{font-size:13px}.admissions-workspace{grid-template-columns:1fr}.assistant-entry h3{font-size:28px}.assistant-entry{padding:24px}.admissions-directory .topic-card{min-height:135px;padding:22px 20px 22px 66px}.admissions-directory .card-icon{left:20px}.admissions-directory .popular{gap:0 20px;margin-top:18px}.directory-contact{flex-direction:column;align-items:flex-start;gap:16px}.main-footer.college-footer{padding:32px 20px 86px}.college-footer-grid{grid-template-columns:1fr;gap:25px;padding-bottom:24px}.college-footer-bottom{flex-direction:column;align-items:flex-start;gap:12px}}
 
-/* Restore the original three maroon-accented admissions cards. */
-.admissions-directory{background:#f5f4f2}
-.admissions-directory .welcome-heading h2{font-family:'Oswald','Arial Narrow',sans-serif;font-size:36px;font-weight:600;text-transform:uppercase;letter-spacing:-.25px;color:#090909}
+/* Traditional placards in Brooklyn maroon and warm gold. */
+.admissions-directory{background:#faf6ed}
+.admissions-directory .welcome-heading h2{font-family:'Oswald','Arial Narrow',sans-serif;font-size:36px;font-weight:600;text-transform:uppercase;letter-spacing:-.25px;color:#702039}
 .admissions-directory .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;border:0;border-radius:0;background:transparent;overflow:visible}
-.admissions-directory .topic-card,.admissions-directory .topic-card:last-child{display:block;min-height:190px;padding:25px 27px;margin:0;border:0;border-top:4px solid #8f1738;border-radius:0;background:#fff;box-shadow:0 2px 10px #11110d0b}
-.admissions-directory .topic-card:hover{background:#fffaf5;border-top-color:#8f1738;box-shadow:0 8px 22px #11110d12}
+.admissions-directory .topic-card,.admissions-directory .topic-card:last-child{display:block;min-height:190px;padding:25px 27px;margin:0;border:0;border-top:5px solid #edbc4b;border-radius:0;background:#80213e;box-shadow:0 4px 14px #49142614}
+.admissions-directory .topic-card:hover{background:#681a33;border-top-color:#ffd36b;box-shadow:0 8px 22px #11110d12}
 .admissions-directory .card-icon,.admissions-directory .card-label{display:none}
-.admissions-directory .topic-card h3{font-family:'Oswald','Arial Narrow',sans-serif;font-size:22px;font-weight:600;letter-spacing:.15px;text-transform:uppercase;color:#171717;margin:0 0 10px}
-.admissions-directory .topic-card p{font-size:14px;line-height:1.65;color:#5d6367;max-width:320px;margin:0}
+.admissions-directory .topic-card h3{font-family:'Oswald','Arial Narrow',sans-serif;font-size:22px;font-weight:600;letter-spacing:.15px;text-transform:uppercase;color:#ffe1a0;margin:0 0 10px}
+.admissions-directory .topic-card p{font-size:14px;line-height:1.65;color:#fff5f8;max-width:320px;margin:0}
 @media(max-width:900px){.admissions-directory .cards{gap:10px}.admissions-directory .topic-card,.admissions-directory .topic-card:last-child{padding:22px 18px}.admissions-directory .topic-card h3{font-size:19px}}
 @media(max-width:650px){.admissions-directory .cards{grid-template-columns:1fr;gap:12px}.admissions-directory .topic-card,.admissions-directory .topic-card:last-child{min-height:130px;padding:22px}.admissions-directory .welcome-heading h2{font-size:29px}.admissions-directory .topic-card h3{font-size:21px}}
+
+.admissions-directory .topic-card:nth-child(2){background:#f0c45c;border-top-color:#80213e}
+.admissions-directory .topic-card:nth-child(2) h3{color:#481426}
+.admissions-directory .topic-card:nth-child(2) p{color:#4c351c}
+.admissions-directory .topic-card:nth-child(2):hover{background:#f5ce74}
+.admissions-directory .popular{gap:10px 12px;border-bottom-color:#decead;padding:22px 0 28px}
+.admissions-directory .popular>span{color:#702039;font-weight:600}
+.admissions-directory .popular button{padding:10px 15px;border:1px solid #d7ba81;background:#fff9e9;color:#69223a;border-radius:3px}
+.admissions-directory .popular button:hover{background:#f0c45c;border-color:#c49a42;color:#481426;text-decoration:none}
+.directory-contact h3{color:#702039}.directory-contact>a{background:#80213e;border-color:#80213e;color:white;border-radius:3px}.directory-contact>a:hover{background:#64172f;color:#ffe1a0;border-color:#64172f}
+.main-footer.college-footer{border-top-color:#edbc4b;background:#401625}.college-footer h2{color:#f2ce7e}.college-footer a{color:#f5e6eb}.college-footer p,.footer-university{color:#ddcbd1}.college-footer-bottom>span{color:#f2ce7e}
